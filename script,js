@@ -1,0 +1,127 @@
+document.addEventListener("DOMContentLoaded", () => {
+  console.log("Script loaded - checking elements...");
+
+  // ===============================
+  // TOGGLE MOBILE MENU
+  // ===============================
+  const menuToggle = document.getElementById("menu-toggle");
+  const navLinks = document.querySelector(".navbar nav ul");
+
+  if (menuToggle && navLinks) {
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("show");
+    });
+  } else {
+    console.warn("Mobile menu elements not found");
+  }
+
+  // ===============================
+  // ACTIVE LINK HIGHLIGHT ON SCROLL
+  // ===============================
+  const links = document.querySelectorAll(".navbar a");
+
+  window.addEventListener("scroll", () => {
+    const fromTop = window.scrollY;
+
+    links.forEach(link => {
+      if (!link.hash) return;
+      const section = document.querySelector(link.hash);
+      if (!section) return;
+
+      if (
+        section.offsetTop <= fromTop + 100 &&
+        section.offsetTop + section.offsetHeight > fromTop + 100
+      ) {
+        link.classList.add("active");
+      } else {
+        link.classList.remove("active");
+      }
+    });
+  });
+
+  // ===============================
+  // SMOOTH SCROLLING FOR INTERNAL LINKS
+  // ===============================
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener("click", e => {
+      e.preventDefault();
+      const target = document.querySelector(anchor.getAttribute("href"));
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth" });
+      }
+    });
+  });
+
+  // ===============================
+  // LOGIN MODAL FUNCTIONALITY
+  // ===============================
+  const modal = document.getElementById("loginModal");
+  const loginBtn = document.getElementById("loginBtn");
+  const closeBtn = document.querySelector(".close");
+
+  console.log("loginBtn:", loginBtn);
+  console.log("modal:", modal);
+  console.log("closeBtn:", closeBtn);
+
+  if (loginBtn && modal && closeBtn) {
+    loginBtn.addEventListener("click", (e) => {
+      e.preventDefault(); // Prevent default link behavior
+      console.log("Login button clicked - opening modal");
+      modal.style.display = "flex";
+    });
+
+    closeBtn.addEventListener("click", () => {
+      console.log("Close button clicked - closing modal");
+      modal.style.display = "none";
+    });
+
+    window.addEventListener("click", e => {
+      if (e.target === modal) {
+        console.log("Clicked outside modal - closing");
+        modal.style.display = "none";
+      }
+    });
+  } else {
+    console.error("Modal elements not found - check HTML IDs");
+  }
+
+  // ===============================
+  // LOGIN FORM VALIDATION
+  // ===============================
+  const loginForm = document.getElementById("loginForm");
+  const loginMessage = document.getElementById("loginMessage");
+
+  console.log("loginForm:", loginForm);
+  console.log("loginMessage:", loginMessage);
+
+  if (loginForm && loginMessage) {
+    loginForm.addEventListener("submit", e => {
+      e.preventDefault();
+      console.log("Form submitted");
+
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value.trim();
+
+      if (username === "admin" && password === "12345") {
+        loginMessage.style.color = "green";
+        loginMessage.textContent = "Login successful! Redirecting...";
+        console.log("Login successful");
+
+        setTimeout(() => {
+          modal.style.display = "none";
+          loginMessage.textContent = "";
+          // Clear inputs
+          document.getElementById("username").value = "";
+          document.getElementById("password").value = "";
+          alert("Welcome, admin!"); // Replace with redirect: window.location.href = "/dashboard.html";
+        }, 1500);
+      } else {
+        loginMessage.style.color = "red";
+        loginMessage.textContent = "Invalid username or password.";
+        console.log("Login failed");
+      }
+    });
+  } else {
+    console.error("Form elements not found");
+  }
+});

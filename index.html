@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resident Record Management System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">
+      <img src="images/logo.png" alt="Logo">
+      <h1>Resident Record<br>Management System</h1>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#why">Why Use</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-buttons">
+      <a href="#" class="btn get-started">Get Started</a>
+      <button id="loginBtn" class="btn login">Login</button>
+    </div>
+    <div class="menu-toggle" id="menu-toggle">☰</div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-text">
+      <h2>Resident Record Management System</h2>
+      <p>A digital platform that helps barangay staff efficiently record, organize, and manage resident and household information.</p>
+      <div class="hero-buttons">
+        <a href="#about" class="btn primary">Learn More</a>
+        <a href="#contact" class="btn secondary">Get in Touch</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about">
+    <div class="about-container">
+      <img src="images/logo.png" alt="logo" class="logo">
+      <div class="about-text">
+        <h3>About</h3>
+        <p>The Barangay Resident Record Management System (RRMS) is a digital platform that helps barangay staff efficiently record, organize, and manage resident and household information.</p>
+        <p>It replaces manual record-keeping with a centralized and secure database, making data management faster and more reliable.</p>
+        <p>Designed to support barangay operations such as profiling, census, and reporting, RRMS ensures accurate information, quick access to records, and improved service delivery.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Use Section -->
+  <section id="why" class="why">
+    <h3>Why Use?</h3>
+    <p>The Barangay Resident Record Management System (RRMS) helps barangays manage resident and household data easily and securely.</p>
+    <div class="why-grid">
+      <div class="why-card"><h4>Efficient</h4><p>Simplifies data recording, updating, and searching.</p></div>
+      <div class="why-card"><h4>Accurate</h4><p>Reduces errors and duplicate entries through a structured database.</p></div>
+      <div class="why-card"><h4>Reliable</h4><p>Generates reports instantly for faster decision-making and service delivery.</p></div>
+      <div class="why-card"><h4>Secure</h4><p>Protects sensitive resident information with admin-only access.</p></div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="features">
+    <h3>Features</h3>
+    <div class="features-grid">
+      <div><h4>01 Resident Management</h4><p>Add, update, view, or remove resident information quickly and accurately.</p></div>
+      <div><h4>02 Household Profiling</h4><p>Group residents by household and identify heads of families.</p></div>
+      <div><h4>03 Search & Filter</h4><p>Easily find residents by name, age, or address, with filters for voters, students, PWDs, etc.</p></div>
+      <div><h4>04 Reports & Statistics</h4><p>Automatically generate population data and printable reports.</p></div>
+      <div><h4>05 Secure Access</h4><p>Only authorized barangay staff can log in and manage sensitive information.</p></div>
+      <div><h4>06 User-Friendly Interface</h4><p>Simple, organized, and easy to navigate for faster barangay operations.</p></div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact" class="contact">
+    <h2>Contact Us</h2>
+    <p>Have questions or want to learn more about RRMS? Reach out to us through any of the platforms below.</p>
+
+    <div class="contact-container">
+      <div class="contact-info">
+        <p><strong>Email:</strong> <a href="mailto:rrms.support@gmail.com">rrms.support@gmail.com</a></p>
+        <p><strong>Phone:</strong> <a href="tel:+9700970380">+0970 0970 380</a></p>
+        <p><strong>Address:</strong> Lapaz, Iloilo City, Philippines</p>
+      </div>
+
+      <div class="social-links">
+        <a href="https://www.facebook.com/Ralph.Victor.Ilarde07" target="_blank">Facebook</a>
+        <a href="https://x.com" target="_blank">Twitter</a>
+        <a href="https://www.instagram.com/rphvcc?igsh=MXhqeno1NGUzNG1mZA==/" target="_blank">Instagram</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 Resident Record Management System. All rights reserved.</p>
+  </footer>
+
+  <!-- LOGIN MODAL -->
+  <div id="loginModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Login</h2>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" placeholder="Enter username" required>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Enter password" required>
+        </div>
+
+        <button type="submit" class="submit-btn">Login</button>
+      </form>
+      <p id="loginMessage"></p>
+    </div>
+  </div>
+
+  <!-- Script should be here -->
+  <script src="script.js"></script>
+</body>
+</html>

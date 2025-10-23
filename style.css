@@ -1,0 +1,420 @@
+/* GLOBAL RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background-color: #fff;
+  color: #111;
+  scroll-behavior: smooth;
+}
+
+/* NAVBAR */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 50px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  z-index: 100;
+}
+
+.navbar .logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar img {
+  width: 40px;
+  height: 40px;
+}
+
+.navbar ul {
+  display: flex;
+  list-style: none;
+  gap: 25px;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: #111;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.navbar a:hover,
+.navbar a.active {
+  color: #0b5cff;
+}
+
+.nav-buttons .btn {
+  margin-left: 10px;
+  padding: 8px 15px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.get-started {
+  background-color: #0b5cff;
+  color: white;
+}
+
+.login {
+  border: 1px solid #0b5cff;
+  color: #0b5cff;
+}
+
+/* MOBILE MENU TOGGLE */
+.menu-toggle {
+  display: none;
+  cursor: pointer;
+}
+
+/* HERO SECTION */
+.hero {
+  background: url(images/about.png) center/cover no-repeat;
+  height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: left;
+  color: #111;
+  padding: 0 10%;
+  margin-top: 80px;
+}
+
+.hero h2 {
+  font-size: 2.2rem;
+  font-weight: 700;
+}
+
+.hero p {
+  margin: 15px 0;
+  max-width: 600px;
+}
+
+.hero .btn {
+  padding: 10px 20px;
+  margin-right: 10px;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: 500;
+}
+
+.primary {
+  background-color: #0b5cff;
+  color: #fff;
+}
+
+.secondary {
+  border: 1px solid #0b5cff;
+  color: #0b5cff;
+}
+
+/* ABOUT SECTION */
+.about {
+  display: flex;
+  justify-content: center;
+  padding: 100px 10%;
+  background: white;
+}
+
+.about-container {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+  max-width: 1100px;
+}
+
+.about-icon {
+  width: 250px;
+}
+
+.about-text h3 {
+  font-size: 1.8rem;
+  margin-bottom: 15px;
+}
+
+/* WHY USE SECTION */
+.why {
+  text-align: center;
+  background: #e8edff;
+  padding: 150px 10%;
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+  margin-top: 100px;
+}
+
+.why-card {
+  background: white;
+  padding: 30px 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  transition: transform 0.3s;
+}
+
+.why-card:hover {
+  transform: translateY(-5px);
+}
+
+/* FEATURES */
+.features {
+  background: #ffffff;
+  padding: 80px 10%;
+}
+
+.features h3 {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.features-grid h4 {
+  color: #420cd8;
+  margin-bottom: 10px;
+}
+
+/* CONTACT SECTION */
+.contact {
+  background-color: #f9f9f9;
+  padding: 80px 10%;
+  text-align: center;
+}
+
+.contact h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.contact p {
+  color: #555;
+  margin-bottom: 25px;
+}
+
+.contact-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.contact-info p {
+  margin: 8px 0;
+}
+
+.contact a {
+  color: #0078ff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.contact a:hover {
+  text-decoration: underline;
+  color: #0056b3;
+}
+
+.social-links {
+  margin-top: 10px;
+}
+
+.social-links a {
+  margin: 0 12px;
+  color: #0078ff;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.social-links a:hover {
+  color: #0056b3;
+}
+
+/* FOOTER */
+footer {
+  background-color: #222;
+  color: #fff;
+  text-align: center;
+  padding: 20px 0;
+  margin-top: 50px;
+  font-size: 0.9rem;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+  .navbar nav ul {
+    display: none;
+    flex-direction: column;
+    background: white;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    border-top: 1px solid #ddd;
+  }
+
+  .navbar nav ul.show {
+    display: flex;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .about-container {
+    flex-direction: column;
+  }
+
+  .hero {
+    text-align: center;
+  }
+
+  .hero h2 {
+    font-size: 1.6rem;
+  }
+
+  .contact-container {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* LOGIN BUTTON INSIDE NAVBAR */
+.nav-buttons .btn.login {
+  border: 1px solid #0b5cff;
+  color: #0b5cff;
+  background: transparent;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.nav-buttons .btn.login:hover {
+  background: #0b5cff;
+  color: white;
+}
+
+/* MODAL BACKDROP */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 10000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  justify-content: center;
+  align-items: center;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* MODAL CONTENT */
+.modal-content {
+  background: white;
+  padding: 30px 25px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 400px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+  position: relative;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* CLOSE BUTTON */
+.close {
+  color: #aaa;
+  float: right;
+  font-size: 24px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.close:hover {
+  color: #333;
+}
+
+/* LOGIN FORM */
+.modal-content h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #0b5cff;
+}
+
+.form-group {
+  text-align: left;
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  font-weight: 600;
+  display: block;
+  margin-bottom: 5px;
+  color: #333;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.submit-btn {
+  background-color: #0b5cff;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  width: 100%;
+  font-size: 15px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.submit-btn:hover {
+  background-color: #0846b3;
+}
+
+#loginMessage {
+  margin-top: 10px;
+  text-align: center;
+  font-weight: 500;
+}
+
+/* RESPONSIVE FIX FOR MODAL */
+@media (max-width: 600px) {
+  .modal-content {
+    width: 90%;
+    margin-top: 30%;
+  }
+}
